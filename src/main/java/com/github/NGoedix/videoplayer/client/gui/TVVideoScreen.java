@@ -49,12 +49,12 @@ public class TVVideoScreen extends Screen {
     private int volume;
     private long maxDuration;
 
-    private final int videoWidth = 200;
-    private final int videoHeight = 150;
+    private static final int videoWidth = 200;
+    private static final int videoHeight = 150;
 
     // GUI
-    private final int imageWidth = 256;
-    private final int imageHeight = 256;
+    private static final int imageWidth = 256;
+    private static final int imageHeight = 256;
     private int leftPos;
     private int topPos;
 
@@ -88,8 +88,7 @@ public class TVVideoScreen extends Screen {
         urlBox.setResponder(s -> {
             if (s != null && !s.isEmpty()) {
                 urlBox.setSuggestion("");
-                if (s.matches(urlPattern) && (be.getTick() > 5 || url.isEmpty())) {
-                    if (!url.equals(s)) {
+                if (s.matches(urlPattern) && (be.getTick() > 5 || url.isEmpty()) && !url.equals(s)) {
                         be.setTick(0);
                         url = s;
                         PacketHandler.sendC2SVideoUpdateMessage(be.getBlockPos(), url, volume, 0, true, false, false);
@@ -102,7 +101,7 @@ public class TVVideoScreen extends Screen {
                         be.requestDisplay().stop();
                         be.requestDisplay().resume(0);
                     }
-                }
+                
             } else {
                 urlBox.setSuggestion("https://youtube.com/watch?v=FUIcBBM5-xQ");
             }

@@ -24,6 +24,7 @@ public class PacketHandler {
         PayloadTypeRegistry.playS2C().register(StopCustomVideoMessage.TYPE, StopCustomVideoMessage.CODEC);
         PayloadTypeRegistry.playS2C().register(StartMusicMessage.TYPE, StartMusicMessage.CODEC);
         PayloadTypeRegistry.playS2C().register(StopMusicMessage.TYPE, StopMusicMessage.CODEC);
+        PayloadTypeRegistry.playS2C().register(RadioMessage.TYPE, RadioMessage.CODEC);
     }
 
     public static void registerC2SPackets() {
@@ -41,6 +42,7 @@ public class PacketHandler {
         ClientPlayNetworking.registerGlobalReceiver(StopVideoMessage.TYPE, StopVideoMessage::handle);
         ClientPlayNetworking.registerGlobalReceiver(StopCustomVideoMessage.TYPE, StopCustomVideoMessage::handle);
         ClientPlayNetworking.registerGlobalReceiver(StopMusicMessage.TYPE, StopMusicMessage::handle);
+        ClientPlayNetworking.registerGlobalReceiver(RadioMessage.TYPE, RadioMessage::handle);
     }
 
     // SEND MESSAGES S2C

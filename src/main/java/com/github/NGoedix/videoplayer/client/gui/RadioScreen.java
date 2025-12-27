@@ -32,22 +32,23 @@ public class RadioScreen extends Screen {
     private static final ResourceLocation PAUSE_BUTTON_TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/pause_button.png");
     private static final ResourceLocation PAUSE_HOVER_BUTTON_TEXTURE = ResourceLocation.fromNamespaceAndPath(Reference.MOD_ID, "textures/gui/pause_button_hover.png");
 
-    private ScrollingStringList countryList, stationList;
-    private EditBox urlField;
-    private CustomSlider volumeSlider;
+    
+    private ScrollingStringList stationList;
     private ImageButtonHoverable playButton;
+    private CustomSlider volumeSlider;
+    private ScrollingStringList countryList;
+    private EditBox urlField;
     private ImageButtonHoverable pauseButton;
 
     // Control
     private final RadioBlockEntity be;
-    private final ItemStack item;
     private String url;
     private int volume;
     private boolean ready = false;
 
     // GUI
-    private final int imageWidth = 256;
-    private final int imageHeight = 256;
+    private static final int imageWidth = 256;
+    private static final int imageHeight = 256;
     private int leftPos;
     private int topPos;
 
@@ -56,7 +57,6 @@ public class RadioScreen extends Screen {
     public RadioScreen(BlockEntity be) {
         super(Component.translatable("gui.radio_screen.title"));
         this.be = (RadioBlockEntity) be;
-        this.item = null;
         this.url = this.be.getUrl();
         this.volume = this.be.getVolume();
     }
@@ -64,7 +64,6 @@ public class RadioScreen extends Screen {
     public RadioScreen(ItemStack item) {
         super(Component.translatable("gui.radio_screen.title"));
         this.be = null;
-        this.item = item;
 
 //        this.url = HandRadioItem.getUrl(item);
 //        this.volume = HandRadioItem.getVolume(item);
@@ -96,10 +95,9 @@ public class RadioScreen extends Screen {
         addRenderableWidget(urlField = new EditBox(font, leftPos + 12, height / 2 - 30, imageWidth - 28, 20, Component.literal("")));
         urlField.setResponder(text -> {
             if (!ready) return;
-            if (countryList.getSelectedText().equals("Custom")) {
-                if (text.matches(urlPattern))
+            if (countryList.getSelectedText().equals("Custom") && text.matches(urlPattern))
                     sendUpdate(urlField.getValue(), volume, true, 0, false);
-            }
+            
         });
         urlField.setEditable(countryList.getSelectedText().equals("Custom"));
         urlField.setMaxLength(32767);
