@@ -2,6 +2,7 @@ package com.github.NGoedix.videoplayer.client.gui.components;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractSelectionList.Entry;
 
 import java.awt.*;
 import java.util.List;

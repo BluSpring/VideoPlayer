@@ -1,7 +1,7 @@
 package com.github.NGoedix.videoplayer.util.math.geo;
 
-public abstract class VecNf<T extends VecNf> {
-    public VecNf() {
+public abstract class VecNf<T extends VecNf<T>> {
+    protected VecNf() {
     }
 
     public abstract void set(T var1);
