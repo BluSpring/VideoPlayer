@@ -22,7 +22,7 @@ public class ScrollingList<E extends AbstractSelectionList.Entry<E>> extends Abs
         GL11.glScissor((int)(this.getX()  * scale), (int)(Minecraft.getInstance().getWindow().getHeight() - ((this.getY() + this.height) * scale)),
                 (int)(this.width * scale), (int)(this.height * scale));
 
-        super.render(pGuiGraphics, pMouseX, pMouseY, pPartialTick);
+        super.renderWidget(pGuiGraphics, pMouseX, pMouseY, pPartialTick);
 
         GL11.glDisable(GL11.GL_SCISSOR_TEST);
     }
