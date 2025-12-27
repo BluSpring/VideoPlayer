@@ -50,7 +50,7 @@ public class VideoDisplayer implements IDisplay {
 
         return TryCore.withReturn((defaultVar) -> {
             VideoDisplayer display = new VideoDisplayer(pos, url, volume, minDistance, maxDistance, loop, isOnlyMusic);
-            if (display.player.raw() == null) throw new IllegalStateException("VideoDisplayer uses a broken player");
+            if (display.player.isBroken()) throw new IllegalStateException("VideoDisplayer uses a broken player");
             OPEN_DISPLAYS.add(display);
             return display;
         }, cache.ready() ? (IDisplay) new ImageDisplayer(cache.getPicture()) : null);
@@ -158,16 +158,16 @@ public class VideoDisplayer implements IDisplay {
     public int prepare(String url, boolean playing, boolean loop, int tick) {
         if (player == null) return -1;
         this.url = url;
-        if (player instanceof VideoPlayer)
-            return ((VideoPlayer) player).preRender();
+        if (player instanceof VideoPlayer videoplayer)
+            return videoplayer.texture();
 
         return 0;
     }
 
     @Override
     public int getRenderTexture() {
-        if (player instanceof VideoPlayer)
-            return ((VideoPlayer) player).preRender();
+        if (player instanceof VideoPlayer videoplayer)
+            return videoplayer.texture();
 
         return 0;
     }
@@ -212,8 +212,8 @@ public class VideoDisplayer implements IDisplay {
     @Override
     public Dimension getDimensions() {
         if (player == null) return null;
-        if (player instanceof VideoPlayer)
-            return ((VideoPlayer) player).dimension();
+        if (player instanceof VideoPlayer videoplayer)
+            return videoplayer.dimension();
 
         return null;
     }

@@ -14,8 +14,8 @@ import com.github.NGoedix.videoplayer.util.RadioStreams;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.watermedia.api.image.ImageAPI;
@@ -61,7 +61,7 @@ public class ClientHandler implements ClientModInitializer {
         RadioStreams.prepareRadios();
 
         PacketHandler.registerS2CPackets();
-        BlockEntityRendererRegistry.register(ModBlockEntities.TV_BLOCK_ENTITY, TVBlockRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.TV_BLOCK_ENTITY, TVBlockRenderer::new);
 
         IMG_PAUSED = ImageAPI.renderer(JarTool.readImage("/pictures/paused.png"), true);
         IMG_STEP10 = ImageAPI.renderer(JarTool.readImage("/pictures/step10.png"), true);
